@@ -1,0 +1,67 @@
+
+body {
+    background-color: beige;
+    color: black;
+    font-family: Arial;
+    margin: 0;
+}
+
+header {
+    background-color: black;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+
+nav {
+    background-color: saddleBrown;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+}
+
+.hero {
+    text-align: center;
+    padding: 40px;
+}
+
+h1, h2 {
+    color: saddleBrown;
+}
+
+.contact {
+    background-color: white;
+    margin: 20px;
+    padding: 25px;
+}
+
+input, textarea {
+    width: 95%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid saddleBrown;
+}
+
+button {
+    background-color: saddleBrown;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+}
+
+footer {
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+footer h3, footer p {
+    color: white;
+}
