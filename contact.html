@@ -1,74 +1,70 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Contact | Brew & Bloom</title>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Brew &amp; Bloom</title>
+    <link rel="stylesheet" href="main.css">
 </head>
-
 <body>
 
     <header>
-        <h1>Brew & Bloom</h1>
+        <a class="logo" href="index.html">Brew <span>&amp;</span> Bloom</a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="about.html">Our Story</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="reservations.html">Reservations</a>
+            <a class="active" href="contact.html">Contact</a>
+        </nav>
     </header>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="menu.html">Menu</a>
-        <a href="about.html">Our Story</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="reservations.html">Reservations</a>
-        <a href="contact.html">Contact</a>
-    </nav>
-
-    <div class="hero">
+    <section class="hero hero-contact">
         <h1>Say Hello!</h1>
         <p>Questions, feedback, or just want to talk coffee?</p>
-    </div>
+    </section>
 
-    <div class="contact">
+    <section class="section two-columns">
+        <div>
+            <p class="eyebrow">Get in touch</p>
+            <h2>Come on over.</h2>
 
-        <h2>Come on over.</h2>
+            <h3>Visit</h3>
+            <p>123 Garden Lane, Islamabad, Pakistan</p>
 
-        <h3>Visit</h3>
-        <p>123 Garden Lane, Islamabad, Pakistan</p>
+            <h3>Call</h3>
+            <p>+92 300 123 4567</p>
 
-        <h3>Call</h3>
-        <p>+92 300 123 4567</p>
+            <h3>Email</h3>
+            <p>hello@brewandbloom.example</p>
 
-        <h3>Email</h3>
-        <p>hello@brewandbloom.example</p>
-
-        <h3>Hours</h3>
-        <p>Monday-Friday: 8 AM - 10 PM</p>
-        <p>Saturday-Sunday: 9 AM - 11 PM</p>
-
-        <hr>
-
-        <h2>Contact Us</h2>
+            <h3>Hours</h3>
+            <p>Monday - Friday: 8 AM - 10 PM</p>
+            <p>Saturday - Sunday: 9 AM - 11 PM</p>
+        </div>
 
         <form>
-            <label>Your Name</label>
-            <input type="text" placeholder="Full name" required>
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="Full name" required>
 
-            <label>Email Address</label>
-            <input type="email" placeholder="Your email" required>
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Your email" required>
 
-            <label>Subject</label>
-            <input type="text" placeholder="How can we help?" required>
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" placeholder="How can we help?" required>
 
-            <label>Your Message</label>
-            <textarea rows="5" placeholder="Write your message..." required></textarea>
+            <label for="message">Your Message</label>
+            <textarea id="message" rows="5" placeholder="Write your message..." required></textarea>
 
-            <button type="submit">Send Message</button>
+            <button class="btn" type="submit">Send Message</button>
         </form>
-
-    </div>
+    </section>
 
     <footer>
-        <h3>Brew & Bloom</h3>
+        <h3>Brew &amp; Bloom</h3>
         <p>Freshly brewed. Lovingly made.</p>
-        <p>Copyright 2026 Brew & Bloom Cafe.</p>
+        <p>Copyright 2026 Brew &amp; Bloom Cafe.</p>
     </footer>
 
 </body>

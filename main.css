@@ -1,0 +1,353 @@
+/* ==========================================
+   Brew & Bloom - main stylesheet
+   One file used by all 6 pages.
+   ========================================== */
+
+/* ---------- 1. Fonts (from Google Fonts) ---------- */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap');
+
+/* ---------- 2. Colors (change them here only) ---------- */
+:root {
+    --cream: #f7f3eb;
+    --white: #fffdf8;
+    --text: #292b22;
+    --grey: #747568;
+    --green: #405844;
+    --orange: #bd754b;
+}
+
+/* ---------- 3. Page basics ---------- */
+* {
+    box-sizing: border-box;   /* padding stays inside the box size */
+}
+
+body {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--white);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    line-height: 1.2;
+}
+
+h1 { font-size: 3.5rem; margin: 0 0 15px; }
+h2 { font-size: 2.2rem; margin: 0 0 15px; }
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* ---------- 4. Header and navigation ---------- */
+header {
+    display: flex;                    /* logo and menu in one row */
+    justify-content: space-between;   /* logo left, menu right */
+    align-items: center;
+    padding: 18px 8%;
+    background-color: var(--white);
+    border-bottom: 1px solid #e8e4da;
+    position: sticky;                 /* stays on top while scrolling */
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.logo span {
+    color: var(--orange);
+    font-style: italic;
+}
+
+nav a {
+    margin-left: 25px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+nav a:hover,
+nav a.active {            /* hovered link and current page */
+    color: var(--orange);
+}
+
+/* ---------- 5. Hero banner (photo with dark layer) ---------- */
+.hero {
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 10%;
+    color: white;
+    background-color: #6b7b6b;           /* this color darkens the photo */
+    background-blend-mode: multiply;     /* mixes the color with the photo */
+    background-size: cover;
+    background-position: center;
+}
+
+.hero p {
+    max-width: 480px;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.hero-home    { min-height: 580px; background-image: url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1800&q=80'); }
+.hero-menu    { background-image: url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1800&q=80'); }
+.hero-about   { background-image: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1800&q=80'); }
+.hero-gallery { background-image: url('https://images.unsplash.com/photo-1493857671505-72967e2e2760?auto=format&fit=crop&w=1800&q=80'); }
+.hero-reserve { background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=80'); }
+.hero-contact { background-image: url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1800&q=80'); }
+
+.eyebrow {                      /* small orange line above a title */
+    color: var(--orange);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.hero .eyebrow {
+    color: #e9c3a8;
+}
+
+/* ---------- 6. Sections and layout ---------- */
+.section {
+    padding: 80px 10%;
+}
+
+.cream {
+    background-color: var(--cream);
+}
+
+.center {
+    text-align: center;
+}
+
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;   /* two equal columns */
+    gap: 60px;
+    align-items: center;
+}
+
+.two-columns img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;                /* crops the photo, no stretching */
+}
+
+.two-columns p {
+    color: var(--grey);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);   /* three equal columns */
+    gap: 30px;
+    padding: 60px 10%;
+    background-color: var(--cream);
+}
+
+.cards h3 {
+    color: var(--green);
+}
+
+.cards p {
+    color: var(--grey);
+}
+
+/* ---------- 7. Buttons ---------- */
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--green);
+    color: white;
+    padding: 14px 26px;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: var(--orange);
+}
+
+.btn-light {                 /* white button for dark backgrounds */
+    background-color: var(--cream);
+    color: var(--green);
+}
+
+/* ---------- 8. Quotes ---------- */
+blockquote {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 10px 25px;
+    border-left: 4px solid var(--orange);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    text-align: left;
+}
+
+/* ---------- 9. Menu page ---------- */
+.menu-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px 70px;
+}
+
+.menu-columns h3 {
+    color: var(--green);
+    border-bottom: 2px solid var(--orange);
+    padding-bottom: 8px;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;   /* name left, price right */
+    gap: 20px;
+    border-bottom: 1px solid #e8e4da;
+    padding: 12px 0;
+}
+
+.menu-item h4 {
+    margin: 0;
+}
+
+.menu-item p {
+    margin: 0;
+    color: var(--grey);
+    font-size: 0.9rem;
+}
+
+.menu-item b {
+    color: var(--orange);
+    white-space: nowrap;
+}
+
+/* ---------- 10. Gallery page ---------- */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.gallery figure {
+    margin: 0;
+    overflow: hidden;
+    background-color: var(--cream);
+}
+
+.gallery img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);     /* small zoom on hover */
+}
+
+.gallery figcaption {
+    padding: 12px 16px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+}
+
+/* ---------- 11. Forms (reservations and contact) ---------- */
+form {
+    background-color: var(--cream);
+    padding: 35px;
+    display: flex;
+    flex-direction: column;     /* fields stacked in one column */
+    gap: 8px;
+}
+
+label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ded9cd;
+    background-color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--green);   /* green border when clicked */
+}
+
+form .btn {
+    margin-top: 15px;
+}
+
+/* ---------- 12. Footer ---------- */
+footer {
+    background-color: #252e25;
+    color: #f8f4eb;
+    text-align: center;
+    padding: 40px 8%;
+}
+
+footer h3 {
+    color: white;
+    margin: 0 0 5px;
+}
+
+footer p {
+    color: #c4c9be;
+    margin: 5px 0;
+}
+
+/* ---------- 13. Mobile screens ---------- */
+@media (max-width: 800px) {
+    header {
+        flex-direction: column;    /* logo above menu */
+        gap: 10px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    .two-columns,
+    .cards,
+    .menu-columns,
+    .gallery {
+        grid-template-columns: 1fr;   /* everything in one column */
+    }
+
+    .section {
+        padding: 60px 7%;
+    }
+}
