@@ -1,85 +1,264 @@
+/* ==========================================
+   Brew & Bloom - simple stylesheet
+   Same look as the reference design, but short
+   and easy to explain.
+   ========================================== */
+
+/* ---------- 1. Fonts (loaded from Google Fonts) ---------- */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Playfair+Display:wght@500;700&display=swap');
+
+/* ---------- 2. Colors (change them here only) ---------- */
+:root {
+    --cream: #f7f3eb;
+    --white: #fffdf8;
+    --text: #292b22;
+    --grey: #747568;
+    --green: #405844;
+    --orange: #bd754b;
+}
+
+/* ---------- 3. Page basics ---------- */
+* {
+    box-sizing: border-box;   /* padding does not make boxes bigger */
+}
+
 body {
-    background-color: #F5E6D3;
-    color: #1C1C1C;
-    font-family: Georgia, serif;
     margin: 0;
-    padding: 30px;
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--white);
+    color: var(--text);
+    line-height: 1.7;
 }
 
-h1 {
-    background-color: #8B4513;
-    color: #F5E6D3;
-    padding: 30px;
-    font-size: 42px;
-    letter-spacing: 2px;
-    border-radius: 15px;
-    margin-bottom: 25px;
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    line-height: 1.2;
 }
 
-h2 {
-    color: #8B4513;
-    font-size: 27px;
-    margin-top: 30px;
-    text-transform: capitalize;
+h1 { font-size: 3.5rem; margin: 0 0 15px; }
+h2 { font-size: 2.2rem; }
+
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
-p {
-    font-size: 16px;
-    line-height: 1.6;
-    color: #1C1C1C;
+/* ---------- 4. Header and navigation (Flexbox) ---------- */
+header {
+    display: flex;                      /* puts logo and menu in one row */
+    justify-content: space-between;     /* logo left, menu right */
+    align-items: center;
+    padding: 20px 8%;
+    background-color: var(--white);
+    border-bottom: 1px solid #e8e4da;
+    position: sticky;                   /* stays at the top while scrolling */
+    top: 0;
+    z-index: 10;
 }
 
-blockquote {
-    background-color: #E6D0B5;
-    color: #5C2E0B;
-    border-left: 5px solid #8B4513;
-    padding: 18px;
-    margin: 25px auto;
-    width: 65%;
-    font-style: italic;
-    font-size: 18px;
-    border-radius: 8px;
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
 }
 
-hr {
+.logo span {
+    color: var(--orange);
+}
+
+nav a {
+    margin-left: 25px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: var(--orange);
+}
+
+/* ---------- 5. Hero banners ---------- */
+/* Home page: big photo with a dark layer on top */
+.hero {
+    min-height: 550px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 10%;
+    color: white;
+    background:
+        linear-gradient(rgba(30, 40, 30, 0.65), rgba(30, 40, 30, 0.65)),
+        url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1800&q=80')
+        center / cover;
+}
+
+.hero p {
+    max-width: 450px;
+    font-size: 1.1rem;
+}
+
+/* Other pages: simple cream banner with centered title */
+.page-hero {
+    text-align: center;
+    padding: 80px 10%;
+    background-color: var(--cream);
+}
+
+.page-hero p {
+    color: var(--grey);
+}
+
+/* ---------- 6. Sections and layout (Grid) ---------- */
+.section {
+    padding: 80px 10%;
+}
+
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;   /* two equal columns */
+    gap: 60px;
+    align-items: center;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);   /* three equal columns */
+    gap: 30px;
+    padding: 60px 10%;
+    background-color: var(--cream);
+}
+
+.cards h3 {
+    color: var(--green);
+}
+
+.cards p {
+    color: var(--grey);
+}
+
+/* ---------- 7. Buttons ---------- */
+.btn {
+    display: inline-block;
+    background-color: var(--green);
+    color: white;
+    padding: 14px 26px;
     border: none;
-    height: 2px;
-    background-color: #8B4513;
-    margin: 30px 0;
-}
-
-p:hover {
-    color: #8B4513;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
     cursor: pointer;
+    transition: 0.3s;
 }
 
-h3 {
-    color: #8B4513;
-    font-size: 23px;
-    letter-spacing: 1px;
+.btn:hover {
+    background-color: var(--orange);
 }
 
-body > center > p:last-child {
-    background-color: #1C1C1C;
-    color: #F5E6D3;
-    padding: 15px;
-    border-radius: 8px;
+/* ---------- 8. Menu page ---------- */
+.menu-item {
+    display: flex;
+    justify-content: space-between;   /* name left, price right */
+    border-bottom: 1px solid #e8e4da;
+    padding: 14px 0;
 }
 
-@media screen and (max-width: 600px) {
-    body {
-        padding: 12px;
+.menu-item p {
+    margin: 0;
+    color: var(--grey);
+    font-size: 0.9rem;
+}
+
+.menu-item b {
+    color: var(--orange);
+}
+
+/* ---------- 9. Gallery page ---------- */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.gallery figure {
+    margin: 0;
+    overflow: hidden;
+    background-color: var(--cream);
+}
+
+.gallery img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;       /* crops the photo neatly, no stretching */
+    display: block;
+    transition: transform 0.4s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);  /* small zoom on hover */
+}
+
+.gallery figcaption {
+    padding: 12px 16px;
+    font-family: 'Playfair Display', serif;
+}
+
+/* ---------- 10. Forms (reservations and contact) ---------- */
+form {
+    background-color: var(--cream);
+    padding: 35px;
+    display: flex;
+    flex-direction: column;   /* fields stacked in one column */
+    gap: 10px;
+}
+
+label {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ded9cd;
+    background-color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--green);   /* green border when clicked */
+}
+
+/* ---------- 11. Footer ---------- */
+footer {
+    background-color: #252e25;
+    color: #f8f4eb;
+    text-align: center;
+    padding: 40px 8%;
+}
+
+footer p {
+    color: #c4c9be;
+}
+
+/* ---------- 12. Mobile screens ---------- */
+@media (max-width: 800px) {
+    header {
+        flex-direction: column;   /* logo above menu */
+        gap: 10px;
+    }
+
+    nav a {
+        margin: 0 10px;
     }
 
     h1 {
-        font-size: 27px;
+        font-size: 2.5rem;
     }
 
-    h2 {
-        font-size: 22px;
-    }
-
-    blockquote {
-        width: 85%;
+    .two-columns,
+    .cards,
+    .gallery {
+        grid-template-columns: 1fr;   /* everything in one column */
     }
 }
